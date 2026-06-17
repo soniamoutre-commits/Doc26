@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutique - Achat de livres</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#700000,#ff1a1a);
+    color:white;
+}
+
+/* HEADER */
+.header{
+    background:#4fc3f7;
+    padding:25px;
+    text-align:center;
+    position:relative;
+}
+
+.header h1{font-size:26px;}
+.header p{font-size:14px;margin-top:8px;}
+
+/* TITRE */
+.section-title{
+    margin:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.small-text{
+    margin:0 20px 20px 20px;
+    font-size:12px;
+    color:#f0f0f0;
+}
+
+/* FORM */
+.container{
+    max-width:900px;
+    margin:20px auto;
+    background:rgba(0,0,0,0.3);
+    padding:25px;
+    border-radius:15px;
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+}
+
+/* 🔵 FIX OUI / NON ALIGNÉS */
+.inline{
+    display:flex;
+    flex-direction:row;
+    gap:40px;
+    align-items:center;
+}
+
+.inline label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+/* BUTTON */
+.send-btn{
+    width:100%;
+    padding:15px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* TESTIMONIALS */
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    color:black;
+    padding:15px;
+    border-radius:12px;
+}
+
+.stars{color:gold;}
+
+/* FOOTER */
+footer{
+    background:black;
+    text-align:center;
+    padding:25px;
+    margin-top:20px;
+}
+
+footer a{
+    color:white;
+    text-decoration:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>📚 Acheter vos livres et corrigés type en ligne</h1>
+<p>Notre sélection de boutiques officielles</p>
+
+</div>
+
+<div class="section-title">📩 Informations personnelles</div>
+
+<div class="small-text">
+Tous les champs sont obligatoires.
+</div>
+
+<div class="container">
+
+<form id="form">
+
+<div class="form-group">
+<label>Nom</label>
+<input type="text" id="nom">
+</div>
+
+<div class="form-group">
+<label>Prénom</label>
+<input type="text" id="prenom">
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="email">
+</div>
+
+<div class="form-group">
+<label>Date</label>
+<input type="date" id="date">
+</div>
+
+<div class="form-group">
+<label>Matière</label>
+<select id="matiere">
+<option value="">-- Choisir --</option>
+<option>Math</option>
+<option>SVT</option>
+<option>Philo</option>
+<option>Français</option>
+<option>Anglais</option>
+<option>Histoire</option>
+<option>Chimie</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Nombre de livres</label>
+<select id="livres">
+<option value="">-- Choisir --</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Nombre de matières</label>
+<input type="number" id="nbmatieres">
+</div>
+
+<div class="form-group">
+<label>Code d'affiliation</label>
+<input type="text" id="code">
+</div>
+
+<!-- ✅ CORRIGÉ ICI -->
+<div class="form-group">
+<label>Accepte</label>
+<div class="inline">
+<label><input type="radio" name="accepte" value="Oui"> Oui</label>
+<label><input type="radio" name="accepte" value="Non"> Non</label>
+</div>
+</div>
+
+<button type="button" class="send-btn" onclick="sendMail()">
+Envoyer
+</button>
+
+</form>
+
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+
+<div class="card">
+<div class="stars">★★★★★</div>
+<b>Marie L (Paris)</b>
+<p>Excellent site.</p>
+</div>
+
+<div class="card">
+<div class="stars">★★★★★</div>
+<b>Thomas D (Bruxelles)</b>
+<p>Très bon service.</p>
+</div>
+
+<div class="card">
+<div class="stars">★★★★★</div>
+<b>Sofia M (Genève)</b>
+<p>Fiable et sécurisé.</p>
+</div>
+
+</div>
+
+<footer>
+
+<h3>Assistance</h3>
+<p><a href="mailto:eloizannoukpevi108@gmail.com">Contact Email</a></p>
+<p>Conditions - Confidentialité - Contact</p>
+<hr>
+<p>© 2020 Ecole. Bac pour tous</p>
+
+</footer>
+
+<script>
+emailjs.init("1vwcV66yrCxX3QPPR");
+
+function sendMail(){
+
+let nom = document.getElementById("nom").value;
+let prenom = document.getElementById("prenom").value;
+let email = document.getElementById("email").value;
+let date = document.getElementById("date").value;
+let matiere = document.getElementById("matiere").value;
+let livres = document.getElementById("livres").value;
+let nbmatieres = document.getElementById("nbmatieres").value;
+let code = document.getElementById("code").value;
+let accepte = document.querySelector('input[name="accepte"]:checked');
+
+if(!nom || !prenom || !email || !date || !matiere || !livres || !nbmatieres || !code || !accepte){
+    alert("⚠️ Remplis tous les champs !");
+    return;
+}
+
+let params = {
+nom,
+prenom,
+email,
+date,
+matiere,
+livres,
+nbmatieres,
+code,
+accepte: accepte.value
+};
+
+emailjs.send("service_gx6n26u","template_7ei1tzl",params)
+.then(() => {
+alert("✔ Envoyé avec succès !");
+document.getElementById("form").reset();
+})
+.catch(err => console.log(err));
+
+}
+</script>
+
+</body>
+</html>
